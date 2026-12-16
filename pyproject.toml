@@ -1,9 +1,11 @@
 [project]
 name = "chat-dada"
-version = "0.3.0"
-description = "Chat DaDa — AI assistant with multi-agent orchestration"
+version = "0.1.0"
+description = "Local-first multi-agent task platform backend"
 readme = "README.md"
 requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Zhongxu Luo" }]
 dependencies = [
     "alembic>=1.16.5",
     "asyncpg>=0.29.0",
@@ -41,6 +43,23 @@ dependencies = [
     "pgvector>=0.4.2",
     "ruff>=0.15.10",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9",
+    "pytest-asyncio>=0.25",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["agent*", "core*", "domain*", "infra*", "web*"]
+exclude = ["tests*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
