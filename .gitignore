@@ -7,6 +7,9 @@
 # 保留需要的文件
 !.gitignore
 !README.md
+!README.zh-CN.md
+!LICENSE
+!CHANGELOG.md
 !requirements.txt
 !pyproject.toml
 !main.py

@@ -30,7 +30,8 @@ from infra.db.session import engine as app_db_engine
 
 log = logging.getLogger("chatdada.web")
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+# web/runtime.py sits one level under the repository root.
+BASE_DIR = Path(__file__).resolve().parents[1]
 WORKSPACE_DIR = BASE_DIR.parent
 UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
